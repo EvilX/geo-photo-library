@@ -40,13 +40,14 @@ impl UpdateBanner {
         Self { root, label }
     }
 
-    /// Спросить GitHub о последнем выпуске и показать полосу, если он новее.
-    pub fn check(&self) {
+    /// Спросить о последнем выпуске и показать полосу, если он новее. `stats` — раз в
+    /// неделю добавлять к запросу версию и платформу (настройка `usage_stats`).
+    pub fn check(&self, stats: bool) {
         let (root, label) = (self.root.downgrade(), self.label.downgrade());
         glib::spawn_future_local(async move {
             let version = match update::debug_override() {
                 Some(v) => v,
-                None => match latest().await {
+                None => match latest(stats).await {
                     Ok(v) => v,
                     Err(e) => {
                         eprintln!("Проверка обновлений: {e:#}");
@@ -61,20 +62,37 @@ impl UpdateBanner {
     }
 }
 
-/// Версия последнего выпуска, если она новее текущей.
-async fn latest() -> Result<Option<String>> {
+/// Версия последнего выпуска, если она новее текущей: свой адрес (он же считает
+/// установки), не ответил — GitHub.
+async fn latest(stats: bool) -> Result<Option<String>> {
     let session = geocode::session();
-    let msg = soup::Message::new("GET", update::RELEASES_API).context("URL запроса")?;
+    let url = update::check_url(stats);
+    let body = match fetch(&session, &url).await {
+        Ok(body) => {
+            update::sent(&url);
+            body
+        }
+        Err(e) => {
+            let Some(github) = update::fallback(&url) else { return Err(e) };
+            eprintln!("Проверка обновлений: {e:#}, запрос к GitHub");
+            fetch(&session, github).await?
+        }
+    };
+    Ok(update::newer_than_current(&body))
+}
+
+async fn fetch(session: &soup::Session, url: &str) -> Result<glib::Bytes> {
+    let msg = soup::Message::new("GET", url).context("URL запроса")?;
     if let Some(h) = msg.request_headers() {
         h.append("Accept", "application/vnd.github+json");
     }
     let body = session
         .send_and_read_future(&msg, glib::Priority::LOW)
         .await
-        .context("запрос к GitHub")?;
+        .context("запрос о последнем выпуске")?;
     let status = msg.status();
     if status != soup::Status::Ok {
-        bail!("GitHub: HTTP {}", status.into_glib());
+        bail!("HTTP {}", status.into_glib());
     }
-    Ok(update::newer_than_current(&body))
+    Ok(body)
 }

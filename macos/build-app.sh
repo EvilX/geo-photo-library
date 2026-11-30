@@ -20,6 +20,8 @@ command -v cargo > /dev/null || . "$HOME/.cargo/env"
 
 # Та же минимальная версия системы, что в Package.swift, — иначе компоновщик предупреждает.
 export MACOSX_DEPLOYMENT_TARGET=14.0
+# Тип пакета для анонимной статистики (src/update.rs).
+export GEO_PHOTO_LIBRARY_PACKAGE=dmg
 # Без GTK и libheif: HEIC на macOS декодирует ImageIO (HeifDecoder.swift).
 cargo rustc --release --locked --lib --no-default-features --features ffi --crate-type staticlib
 # Версию SDK компоновщику — явно: движок Swift Build (по умолчанию с Xcode 27) записывает

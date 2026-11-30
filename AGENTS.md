@@ -77,6 +77,7 @@ cargo test --release
 | `macos/` | нативный интерфейс macOS: пакет SwiftPM (SwiftUI + MapKit), `build-app.sh`, `build-dmg.sh`, `Info.plist`, `AppIcon.svg` (иконка на весь квадрат, рисунок как в `data/icons`) |
 | `examples/bench_thumbs.rs` | бенчмарк этапов генерации миниатюр |
 | `packaging/` | `windows/` — `build-windows.sh` (MSYS2), установщик Inno Setup (`.iss`), иконка `.ico`; RPM spec и `build-rpm.sh`, `build-deb.sh` (DEB для Ubuntu), `build-repo.sh` (репозитории dnf/apt для GitHub Pages); `flatpak/` — манифест Flatpak и `build-flatpak.sh` |
+| `packaging/stats/` | Cloudflare Worker проверки обновлений со счётчиками статистики (D1) и публичная страница `stats.html`: `worker.js`, `schema.sql`, `wrangler.toml` |
 | `data/` | иконка, `.desktop`, metainfo (ID `io.github.EvilX.GeoPhotoLibrary`) |
 | `docs/screenshots/` | скриншоты для README: `map-ru.png`, `map-en.png` (Linux), `macos-*.png`, `windows-*.png` |
 
@@ -317,6 +318,15 @@ ZIP и установщик Inno Setup (6 или 7) → `target/windows/GeoPhoto
   `releases/latest` GitHub; ошибки сети — только в stderr, полоса над вкладками появляется,
   лишь если выпуск новее `CARGO_PKG_VERSION`. Ссылка — на сайт (`update::SITE_URL`), не на
   файл: там выбор пакета под систему. На macOS запрос — `URLSession`, разбор — ядро (`gpl_update_newer`).
+- **Статистика использования** (`usage_stats`, по умолчанию включена, без `check_updates` не действует):
+  адрес запроса даёт ядро (`update::check_url`, на macOS `gpl_update_check_url`) — свой воркер
+  (`update::ENDPOINT`), раз в неделю с параметрами `v`, `os`, `arch`, `pkg`, `age`. Идентификатора
+  установки нет: на клиенте хранится только неделя первого и последнего учтённого запроса
+  (`usage.toml` рядом с БД), отметка ставится лишь после ответа (`update::sent`). Воркер не ответил —
+  запрос к GitHub (`update::fallback`). Тип пакета — `GEO_PHOTO_LIBRARY_PACKAGE` при сборке
+  (скрипты `packaging/`, `macos/build-app.sh`), иначе `source`; допустимые значения `os`/`arch`/`pkg`
+  перечислены и в `packaging/stats/worker.js` — новую платформу добавлять в оба места.
+  Пустой `ENDPOINT` — запрос сразу к GitHub, статистики нет.
 - **Поиск местности (Nominatim):** правила сервиса — не чаще 1 запроса в секунду и
   User-Agent с названием программы; запрос только по Enter, без автодополнения.
   HTTP — через libsoup (`soup3` 0.8: версия должна использовать тот же `glib`, что и `gtk4`).
@@ -350,6 +360,7 @@ XDG_DATA_HOME=$X/data XDG_CACHE_HOME=$X/cache XDG_CONFIG_HOME=$X/cfg \
 | `GEO_PHOTO_LIBRARY_LOCATE=1` | через 2 с нажать «Моё местоположение» на карте |
 | `GEO_PHOTO_LIBRARY_SEARCH=<запрос>` | через 2 с найти место на карте (одно найденное — переход, несколько — список) |
 | `GEO_PHOTO_LIBRARY_DATE_FILTER=open\|<год>` | через 3 с открыть фильтр карты по датам (и выбрать год) |
+| `GEO_PHOTO_LIBRARY_UPDATE_URL=<адрес>` | адрес воркера статистики вместо `update::ENDPOINT` (например, `http://localhost:8787` от `wrangler dev`) |
 | `GEO_PHOTO_LIBRARY_UPDATE=<версия>` | считать её последним выпуском вместо запроса к GitHub (баннер — если новее текущей; и на macOS) |
 | `GEO_PHOTO_LIBRARY_SELECT=<n>` | через 4 с выделить первые n фото на открытой вкладке (и на macOS) |
 | `GEO_PHOTO_LIBRARY_EDIT_EXIF=1\|exif` | через 5 с открыть редактор EXIF для выделенных фото (без выделения — для первого; `exif` — сразу на вкладке «EXIF»; и на macOS) |
@@ -478,6 +489,26 @@ GitHub: если релиз уже создан в интерфейсе — до
 - Pages включён в настройках репозитория: источник — ветка `gh-pages`, корень.
 - Проверка без GitHub: прогнать скрипт в `ubuntu:24.04` (пакеты `createrepo-c apt-utils gnupg rpm`)
   с одноразовым ключом, затем поставить пакет из `file://` в контейнерах `fedora:45` и `ubuntu:24.04`.
+
+## Статистика использования (Cloudflare Worker)
+
+`packaging/stats/` — воркер `GET /v1/latest` (тег последнего выпуска, кэш ответа GitHub на 15 мин
+в D1; запрос с параметрами увеличивает счётчик недели), `GET /v1/stats` (счётчики за год, JSON) и
+`GET /` — публичная страница статистики `stats.html` (en/ru/el, графики строит сама из `/v1/stats`;
+воркер импортирует её как текст — правило `[[rules]]` в `wrangler.toml`). Адрес — https://geo-photo-library.leonidnasedkin.workers.dev/.
+Страница обновляется вместе с воркером (`npx wrangler deploy`), а не с выпуском программы.
+Адреса клиентов и заголовки не сохраняются. Развёртывание (нужен аккаунт Cloudflare — делает
+пользователь):
+
+```sh
+cd packaging/stats
+npx wrangler d1 create geo-photo-library-stats       # id базы — в wrangler.toml
+npx wrangler d1 execute geo-photo-library-stats --remote --file schema.sql
+npx wrangler secret put GITHUB_TOKEN                 # необязательно: лимит API GitHub выше
+npx wrangler deploy                                  # адрес воркера — в update::ENDPOINT
+```
+
+Проверка локально: `npx wrangler dev` и запуск программы с `GEO_PHOTO_LIBRARY_UPDATE_URL=http://localhost:8787`.
 
 ## Flatpak
 

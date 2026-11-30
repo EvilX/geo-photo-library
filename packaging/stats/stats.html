@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoPhotoLibrary usage</title>
+<meta name="description" content="Anonymous weekly usage statistics of GeoPhotoLibrary: active installations, systems, packages and versions.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="https://evilx.github.io/geo-photo-library/icon.svg" type="image/svg+xml">
+<style>
+/* Цвета — как у лендинга (packaging/site/index.html). */
+:root {
+  --bg: #fbf8f1;
+  --surface: #ffffff;
+  --text: #1c1d21;
+  --muted: #5d6170;
+  --line: rgba(28, 29, 33, .1);
+  --grid: rgba(28, 29, 33, .07);
+  --accent: #2f6bff;
+  --accent-soft: color-mix(in srgb, var(--accent) 40%, var(--surface));
+  --good: #1a7f37;
+  --bad: #c4321c;
+  --shadow: 0 1px 2px rgba(20, 24, 40, .06), 0 12px 40px -8px rgba(20, 24, 40, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1116;
+    --surface: #1a1d26;
+    --text: #eceef3;
+    --muted: #9aa0b1;
+    --line: rgba(255, 255, 255, .09);
+    --grid: rgba(255, 255, 255, .06);
+    --accent: #5b8cff;
+    --good: #4cc26a;
+    --bad: #ff7a66;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 48px -8px rgba(0, 0, 0, .55);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Cantarell", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; letter-spacing: -.01em; }
+.brand img { width: 28px; height: 28px; }
+.langs { margin-left: auto; display: flex; gap: 2px; }
+.langs button {
+  font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 7px; border: 0;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.langs button[aria-pressed="true"] { background: var(--line); color: var(--text); }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -.02em; margin: 36px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow); padding: 20px;
+}
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.tile .label { color: var(--muted); font-size: 14px; }
+.tile .value { font-size: 40px; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tile .note { color: var(--muted); font-size: 13px; }
+.delta.up { color: var(--good); }
+.delta.down { color: var(--bad); }
+h2 { font-size: 17px; margin: 0 0 4px; letter-spacing: -.01em; }
+.sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+
+/* Недели: столбцы — HTML, чтобы подписи не масштабировались вместе с графиком. */
+.chart { position: relative; height: 220px; margin-left: 36px; }
+.gridline { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); }
+.gridline span {
+  position: absolute; right: calc(100% + 8px); top: -9px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.baseline { border-top-color: var(--line); }
+.bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; }
+.bar {
+  flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: pointer;
+  background: none; border: 0; padding: 0; min-width: 0;
+}
+.bar i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--accent-soft); min-height: 0; }
+.bar.zero i { height: 0; }
+.bar.partial i {
+  background: repeating-linear-gradient(135deg, var(--accent-soft) 0 3px, transparent 3px 6px);
+  box-shadow: inset 0 0 0 1px var(--accent-soft);
+}
+.bar[aria-pressed="true"] i { background: var(--accent); box-shadow: none; }
+.bar.partial[aria-pressed="true"] i {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 6px);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.bar:hover i { filter: brightness(1.08); }
+.bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.axis { display: flex; justify-content: space-between; margin: 6px 0 0 36px; font-size: 12px; color: var(--muted); }
+.tip {
+  position: absolute; pointer-events: none; z-index: 2; white-space: nowrap;
+  background: var(--text); color: var(--bg); font-size: 13px; padding: 6px 9px; border-radius: 8px;
+  transform: translate(-50%, calc(-100% - 8px)); display: none;
+}
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+.sw.partial { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Разбивка выбранной недели */
+.breakdowns { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+.row { display: grid; grid-template-columns: minmax(90px, 40%) 1fr auto; align-items: center; gap: 10px; font-size: 14px; padding: 4px 0; }
+.row .name { overflow-wrap: anywhere; line-height: 1.3; }
+.row .track { height: 10px; }
+.row .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); min-width: 2px; }
+.row .num { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; min-width: 64px; }
+.row .num b { color: var(--text); font-weight: 600; }
+
+details { margin-top: 16px; }
+summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th:last-child, td:last-child { text-align: right; }
+th { color: var(--muted); font-weight: 500; }
+
+.about { color: var(--muted); font-size: 14px; margin: 28px 0 0; max-width: 760px; }
+.state { color: var(--muted); padding: 40px 0; text-align: center; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+footer a { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: 1fr; gap: 10px; }
+  .tile .value { font-size: 32px; }
+  .chart { height: 180px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://evilx.github.io/geo-photo-library/">
+      <img src="https://evilx.github.io/geo-photo-library/icon.svg" alt="">GeoPhotoLibrary
+    </a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="el">EL</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div id="content"><p class="state" data-t="loading"></p></div>
+  <p class="about" data-t="about"></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://evilx.github.io/geo-photo-library/">GeoPhotoLibrary</a> ·
+    <a href="https://github.com/EvilX/geo-photo-library/tree/main/packaging/stats" data-t="source"></a> ·
+    <a href="/v1/stats">JSON</a>
+  </div>
+</footer>
+
+<script>
+// Строки на трёх языках, как у программы (src/i18n.rs) и лендинга.
+var T = {
+  en: {
+    title: 'GeoPhotoLibrary usage',
+    h1: 'Usage statistics',
+    lead: 'How many installations of GeoPhotoLibrary check for updates each week, and on which systems.',
+    loading: 'Loading…',
+    error: 'Could not load the statistics.',
+    empty: 'No data yet.',
+    active: 'Active installations',
+    fresh: 'New installations',
+    fresh_note: 'first week of use',
+    change: 'Change',
+    vs_prev: 'vs previous week',
+    so_far: 'so far',
+    weekly: 'Active installations by week',
+    weekly_sub: 'Select a week to see its breakdown below.',
+    partial: 'current week, not over yet',
+    full: 'complete week',
+    week_of: 'Week of %s',
+    os: 'System', pkg: 'Package', version: 'Version', arch: 'Architecture', age: 'Installed',
+    table: 'Show as table',
+    col_week: 'Week', col_n: 'Installations',
+    source: 'Server source code',
+    about: 'Once a week the update check sends the app version, operating system, CPU architecture, package type and how long ago the app was first started. There is no installation identifier, and the server keeps neither addresses nor request headers — only these weekly counters, so an installation that checks for updates in a given week counts once. Statistics can be turned off in the app settings; those installations are not counted.',
+    age1: 'this week', age2: 'up to a month ago', age3: 'up to half a year ago', age4: 'over half a year ago',
+    pkg_rpm: 'RPM (Fedora)', pkg_deb: 'DEB (Ubuntu)', pkg_flatpak: 'Flatpak', pkg_dmg: 'macOS app',
+    pkg_win: 'Windows installer', pkg_source: 'Built from source',
+    inst: { one: 'installation', other: 'installations' }
+  },
+  ru: {
+    title: 'Статистика GeoPhotoLibrary',
+    h1: 'Статистика использования',
+    lead: 'Сколько установок GeoPhotoLibrary проверяют обновления каждую неделю и на каких системах.',
+    loading: 'Загрузка…',
+    error: 'Не удалось загрузить статистику.',
+    empty: 'Данных пока нет.',
+    active: 'Активные установки',
+    fresh: 'Новые установки',
+    fresh_note: 'первая неделя использования',
+    change: 'Изменение',
+    vs_prev: 'к прошлой неделе',
+    so_far: 'пока',
+    weekly: 'Активные установки по неделям',
+    weekly_sub: 'Выберите неделю — ниже появится её разбивка.',
+    partial: 'текущая неделя, ещё идёт',
+    full: 'полная неделя',
+    week_of: 'Неделя с %s',
+    os: 'Система', pkg: 'Пакет', version: 'Версия', arch: 'Архитектура', age: 'Установлена',
+    table: 'Показать таблицей',
+    col_week: 'Неделя', col_n: 'Установки',
+    source: 'Код сервера',
+    about: 'Раз в неделю проверка обновлений отправляет версию программы, операционную систему, архитектуру процессора, тип пакета и давность первого запуска. Идентификатора установки нет, сервер не хранит ни адресов, ни заголовков запросов — только эти счётчики по неделям, поэтому установка, проверившая обновления за неделю, учитывается один раз. Статистику можно отключить в настройках программы — такие установки не учитываются.',
+    age1: 'на этой неделе', age2: 'до месяца назад', age3: 'до полугода назад', age4: 'больше полугода назад',
+    pkg_rpm: 'RPM (Fedora)', pkg_deb: 'DEB (Ubuntu)', pkg_flatpak: 'Flatpak', pkg_dmg: 'Приложение macOS',
+    pkg_win: 'Установщик Windows', pkg_source: 'Сборка из исходников',
+    inst: { one: 'установка', few: 'установки', many: 'установок', other: 'установки' }
+  },
+  el: {
+    title: 'Στατιστικά GeoPhotoLibrary',
+    h1: 'Στατιστικά χρήσης',
+    lead: 'Πόσες εγκαταστάσεις του GeoPhotoLibrary ελέγχουν για ενημερώσεις κάθε εβδομάδα και σε ποια συστήματα.',
+    loading: 'Φόρτωση…',
+    error: 'Δεν ήταν δυνατή η φόρτωση των στατιστικών.',
+    empty: 'Δεν υπάρχουν ακόμη δεδομένα.',
+    active: 'Ενεργές εγκαταστάσεις',
+    fresh: 'Νέες εγκαταστάσεις',
+    fresh_note: 'πρώτη εβδομάδα χρήσης',
+    change: 'Μεταβολή',
+    vs_prev: 'σε σχέση με την προηγούμενη εβδομάδα',
+    so_far: 'μέχρι στιγμής',
+    weekly: 'Ενεργές εγκαταστάσεις ανά εβδομάδα',
+    weekly_sub: 'Επιλέξτε μια εβδομάδα για να δείτε την ανάλυσή της παρακάτω.',
+    partial: 'τρέχουσα εβδομάδα, σε εξέλιξη',
+    full: 'ολοκληρωμένη εβδομάδα',
+    week_of: 'Εβδομάδα από %s',
+    os: 'Σύστημα', pkg: 'Πακέτο', version: 'Έκδοση', arch: 'Αρχιτεκτονική', age: 'Εγκατάσταση',
+    table: 'Εμφάνιση ως πίνακας',
+    col_week: 'Εβδομάδα', col_n: 'Εγκαταστάσεις',
+    source: 'Κώδικας διακομιστή',
+    about: 'Μία φορά την εβδομάδα ο έλεγχος ενημερώσεων στέλνει την έκδοση της εφαρμογής, το λειτουργικό σύστημα, την αρχιτεκτονική του επεξεργαστή, τον τύπο πακέτου και πόσο καιρό πριν ξεκίνησε για πρώτη φορά. Δεν υπάρχει αναγνωριστικό εγκατάστασης και ο διακομιστής δεν κρατά ούτε διευθύνσεις ούτε κεφαλίδες αιτημάτων — μόνο αυτούς τους εβδομαδιαίους μετρητές, οπότε μια εγκατάσταση που ελέγχει για ενημερώσεις μέσα σε μια εβδομάδα μετράει μία φορά. Τα στατιστικά απενεργοποιούνται από τις ρυθμίσεις της εφαρμογής· αυτές οι εγκαταστάσεις δεν μετρώνται.',
+    age1: 'αυτή την εβδομάδα', age2: 'έως έναν μήνα πριν', age3: 'έως μισό χρόνο πριν', age4: 'πάνω από μισό χρόνο πριν',
+    pkg_rpm: 'RPM (Fedora)', pkg_deb: 'DEB (Ubuntu)', pkg_flatpak: 'Flatpak', pkg_dmg: 'Εφαρμογή macOS',
+    pkg_win: 'Πρόγραμμα εγκατάστασης Windows', pkg_source: 'Από τον πηγαίο κώδικα',
+    inst: { one: 'εγκατάσταση', other: 'εγκαταστάσεις' }
+  }
+};
+var OS_NAMES = { linux: 'Linux', macos: 'macOS', windows: 'Windows' };
+var ARCH_NAMES = { x86_64: 'x86-64', aarch64: 'ARM64' };
+var DAY = 86400000;
+
+function store(fn) { try { return fn(); } catch (e) { return null; } }
+
+function pickLang() {
+  var q = new URLSearchParams(location.search).get('lang');
+  if (T[q]) return q;
+  var saved = store(function () { return localStorage.getItem('lang'); });
+  if (T[saved]) return saved;
+  var list = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; i < list.length; i++) {
+    var code = String(list[i]).slice(0, 2).toLowerCase();
+    if (T[code]) return code;
+  }
+  return 'en';
+}
+
+var lang = pickLang(), data = null, failed = false, selected = null;
+
+function t(key) { return T[lang][key] || T.en[key]; }
+function plural(n) { var f = t('inst'); return f[new Intl.PluralRules(lang).select(n)] || f.other; }
+function num(n) { return new Intl.NumberFormat(lang).format(n); }
+function day(iso) { return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')); }
+function longDay(iso) { return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z')); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+// Понедельник недели по UTC — так же, как weekStart в worker.js.
+function monday(ms) {
+  var d = new Date(ms);
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
+// Ряд недель от первой с данными (но не меньше 12) до текущей, пустые — нулями.
+function series() {
+  var current = monday(Date.now());
+  var first = Object.keys(data.weeks).sort()[0] || current;
+  var start = Date.parse(current + 'T00:00:00Z') - 11 * 7 * DAY;
+  var from = Math.min(Date.parse(first + 'T00:00:00Z'), start);
+  var out = [];
+  for (var ms = from; ms <= Date.parse(current + 'T00:00:00Z'); ms += 7 * DAY) {
+    var w = new Date(ms).toISOString().slice(0, 10);
+    out.push({ week: w, n: data.weeks[w] || 0, partial: w === current });
+  }
+  return out.slice(-53);
+}
+
+// Шаг сетки: 1, 2, 5 × 10ⁿ, не больше четырёх линий.
+function niceMax(max) {
+  if (max <= 4) return { top: Math.max(max, 1), step: 1 };
+  var raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  var step = [1, 2, 5, 10].map(function (m) { return m * p; }).find(function (s) { return s >= raw; });
+  return { top: Math.ceil(max / step) * step, step: step };
+}
+
+function breakdown(key, names) {
+  var rows = data.rows.filter(function (r) { return r.week === selected; });
+  var total = rows.reduce(function (s, r) { return s + r.n; }, 0);
+  var by = {};
+  rows.forEach(function (r) { by[r[key]] = (by[r[key]] || 0) + r.n; });
+  var list = Object.keys(by).map(function (k) { return { k: k, n: by[k] }; });
+  if (key === 'version') {
+    list.sort(function (a, b) { return b.k.localeCompare(a.k, undefined, { numeric: true }); });
+  } else if (key === 'age') {
+    list.sort(function (a, b) { return a.k - b.k; });
+  } else {
+    list.sort(function (a, b) { return b.n - a.n; });
+  }
+  var card = el('div', 'card');
+  card.appendChild(el('h2', null, t(key)));
+  var max = Math.max.apply(null, list.map(function (x) { return x.n; }).concat(1));
+  list.forEach(function (x) {
+    var row = el('div', 'row');
+    var name = names(x.k);
+    row.appendChild(el('span', 'name', name));
+    var track = row.appendChild(el('div', 'track'));
+    track.appendChild(el('div', 'fill')).style.width = (x.n / max * 100) + '%';
+    var n = row.appendChild(el('span', 'num'));
+    n.appendChild(el('b', null, num(x.n)));
+    var share = x.n / total * 100;
+    n.appendChild(document.createTextNode(' · ' + (share > 0 && share < 1 ? '<1' : Math.round(share)) + '%'));
+    card.appendChild(row);
+  });
+  return card;
+}
+
+function tile(label, value, note, cls) {
+  var c = el('div', 'card tile');
+  c.appendChild(el('div', 'label', label));
+  c.appendChild(el('div', 'value' + (cls ? ' ' + cls : ''), value));
+  c.appendChild(el('div', 'note', note));
+  return c;
+}
+
+function render() {
+  var root = document.getElementById('content');
+  root.textContent = '';
+  if (failed) { root.appendChild(el('p', 'state', t('error'))); return; }
+  if (!data) { root.appendChild(el('p', 'state', t('loading'))); return; }
+  var weeks = series();
+  if (!data.rows.length) { root.appendChild(el('p', 'state', t('empty'))); return; }
+  // По умолчанию — последняя полная неделя с данными, иначе текущая.
+  if (!selected || !weeks.some(function (w) { return w.week === selected; })) {
+    var full = weeks.filter(function (w) { return !w.partial && w.n; }).pop();
+    selected = full ? full.week : weeks[weeks.length - 1].week;
+  }
+  var idx = weeks.findIndex(function (w) { return w.week === selected; });
+  var cur = weeks[idx], prev = weeks[idx - 1];
+  var fresh = data.rows.filter(function (r) { return r.week === selected && r.age === 1; })
+    .reduce(function (s, r) { return s + r.n; }, 0);
+  var period = t('week_of').replace('%s', longDay(cur.week)) + (cur.partial ? ' (' + t('so_far') + ')' : '');
+
+  // Плитки
+  var tiles = el('div', 'tiles');
+  tiles.appendChild(tile(t('active'), num(cur.n), period));
+  tiles.appendChild(tile(t('fresh'), num(fresh), t('fresh_note')));
+  if (prev && prev.n && !cur.partial) {
+    var d = Math.round((cur.n - prev.n) / prev.n * 100);
+    tiles.appendChild(tile(t('change'), (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + '%', t('vs_prev'), 'delta ' + (d > 0 ? 'up' : d < 0 ? 'down' : '')));
+  } else {
+    tiles.appendChild(tile(t('change'), '—', t('vs_prev')));
+  }
+  root.appendChild(tiles);
+
+  // Столбцы по неделям
+  var card = el('div', 'card');
+  card.appendChild(el('h2', null, t('weekly')));
+  card.appendChild(el('p', 'sub', t('weekly_sub')));
+  var chart = card.appendChild(el('div', 'chart'));
+  var scale = niceMax(Math.max.apply(null, weeks.map(function (w) { return w.n; })));
+  for (var v = 0; v <= scale.top; v += scale.step) {
+    var g = chart.appendChild(el('div', 'gridline' + (v === 0 ? ' baseline' : '')));
+    g.style.bottom = (v / scale.top * 100) + '%';
+    g.appendChild(el('span', null, num(v)));
+  }
+  var bars = chart.appendChild(el('div', 'bars'));
+  var tip = chart.appendChild(el('div', 'tip'));
+  weeks.forEach(function (w) {
+    var b = el('button', 'bar' + (w.partial ? ' partial' : '') + (w.n ? '' : ' zero'));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', w.week === selected ? 'true' : 'false');
+    var text = t('week_of').replace('%s', day(w.week)) + ': ' + num(w.n) + ' ' + plural(w.n) + (w.partial ? ' (' + t('so_far') + ')' : '');
+    b.setAttribute('aria-label', text);
+    b.appendChild(el('i')).style.height = (w.n / scale.top * 100) + '%';
+    function show() {
+      tip.textContent = text;
+      tip.style.display = 'block';
+      var r = b.getBoundingClientRect(), c = chart.getBoundingClientRect();
+      var x = r.left - c.left + r.width / 2;
+      tip.style.left = Math.min(Math.max(x, tip.offsetWidth / 2), c.width - tip.offsetWidth / 2) + 'px';
+      tip.style.top = (c.height * (1 - w.n / scale.top)) + 'px';
+    }
+    b.addEventListener('mouseenter', show);
+    b.addEventListener('focus', show);
+    b.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+    b.addEventListener('blur', function () { tip.style.display = 'none'; });
+    b.addEventListener('click', function () { selected = w.week; render(); });
+    bars.appendChild(b);
+  });
+  var axis = card.appendChild(el('div', 'axis'));
+  axis.appendChild(el('span', null, day(weeks[0].week)));
+  axis.appendChild(el('span', null, day(weeks[Math.floor(weeks.length / 2)].week)));
+  axis.appendChild(el('span', null, day(weeks[weeks.length - 1].week)));
+  var legend = card.appendChild(el('div', 'legend'));
+  var l1 = legend.appendChild(el('span')); l1.appendChild(el('i', 'sw')); l1.appendChild(document.createTextNode(t('full')));
+  var l2 = legend.appendChild(el('span')); l2.appendChild(el('i', 'sw partial')); l2.appendChild(document.createTextNode(t('partial')));
+
+  // Таблица — тот же ряд для чтения с экрана и копирования.
+  var det = card.appendChild(el('details'));
+  det.appendChild(el('summary', null, t('table')));
+  var table = det.appendChild(el('table'));
+  var head = table.appendChild(el('tr'));
+  head.appendChild(el('th', null, t('col_week')));
+  head.appendChild(el('th', null, t('col_n')));
+  weeks.slice().reverse().forEach(function (w) {
+    var tr = table.appendChild(el('tr'));
+    tr.appendChild(el('td', null, longDay(w.week) + (w.partial ? ' (' + t('so_far') + ')' : '')));
+    tr.appendChild(el('td', null, num(w.n)));
+  });
+  root.appendChild(card);
+
+  // Разбивка выбранной недели
+  if (cur.n) {
+    var h = el('h2', null, period);
+    h.style.margin = '28px 0 0';
+    root.appendChild(h);
+    var grid = root.appendChild(el('div', 'breakdowns'));
+    grid.appendChild(breakdown('os', function (k) { return OS_NAMES[k] || k; }));
+    grid.appendChild(breakdown('pkg', function (k) { return t('pkg_' + k) || k; }));
+    grid.appendChild(breakdown('version', function (k) { return k; }));
+    grid.appendChild(breakdown('arch', function (k) { return ARCH_NAMES[k] || k; }));
+    grid.appendChild(breakdown('age', function (k) { return t('age' + k); }));
+  }
+}
+
+function apply(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = t('title');
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
+  });
+  render();
+}
+
+document.querySelectorAll('.langs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    store(function () { localStorage.setItem('lang', b.dataset.lang); });
+    var u = new URL(location.href);
+    u.searchParams.delete('lang');
+    history.replaceState(null, '', u);
+    apply(b.dataset.lang);
+  });
+});
+
+apply(lang);
+fetch('/v1/stats')
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (d) { data = d; render(); })
+  .catch(function () { failed = true; render(); });
+</script>
+</body>
+</html>

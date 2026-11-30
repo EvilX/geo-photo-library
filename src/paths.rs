@@ -40,6 +40,11 @@ pub fn db_path() -> PathBuf {
     dirs().1.join(DIR).join("library.db")
 }
 
+/// Когда отправлялась статистика использования (`update::Usage`).
+pub fn usage_file() -> PathBuf {
+    dirs().1.join(DIR).join("usage.toml")
+}
+
 pub fn thumbs_dir() -> PathBuf {
     dirs().2.join(DIR).join("thumbs")
 }

@@ -26,6 +26,8 @@ NAME=GeoPhotoLibrary-$VERSION-$ARCH
 
 # .cargo/config.toml задаёт PKG_CONFIG=/usr/bin/pkg-config для Fedora — здесь свой.
 export PKG_CONFIG="$MINGW_PREFIX/bin/pkgconf.exe"
+# Тип пакета для анонимной статистики (src/update.rs).
+export GEO_PHOTO_LIBRARY_PACKAGE=win
 cargo build --release --locked
 [ "${1:-}" = --no-test ] || cargo test --release --locked
 

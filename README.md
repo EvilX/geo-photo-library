@@ -4,6 +4,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/EvilX/geo-photo-library)](https://github.com/EvilX/geo-photo-library/releases/latest)
 [![Sponsor](https://img.shields.io/github/sponsors/EvilX?label=Sponsor&logo=GitHub)](https://github.com/sponsors/EvilX)
+[![Usage statistics](https://img.shields.io/badge/usage-statistics-2f6bff)](https://geo-photo-library.leonidnasedkin.workers.dev/)
 
 A photo catalog for Linux, Windows and macOS that places your photos on a map using GPS coordinates
 from EXIF. The Rust core (scanner, SQLite database, thumbnails) is shared; the interface is
@@ -74,6 +75,12 @@ The description below is for Linux; the differences of the macOS version are lis
   (`api.github.com`); if it is newer, a bar above the tabs shows its version and a link to the
   [website](https://evilx.github.io/geo-photo-library/). Turned off in Settings
   («Check for updates at startup»).
+- **Anonymous usage statistics:** once a week the update check also sends the app version,
+  operating system, CPU architecture, package type (RPM, DEB, Flatpak, DMG, Windows) and how long
+  ago the app was first started (a week, a month, half a year or more). There is no installation
+  identifier and nothing about your photos; the server keeps only weekly counters, not addresses.
+  The counters are public — [usage statistics](https://geo-photo-library.leonidnasedkin.workers.dev/) — and the server code is in `packaging/stats/`. Turned off in
+  Settings («Send anonymous usage statistics»).
 - Formats: JPEG, HEIC/HEIF (iPhone, Samsung), PNG, WebP, TIFF, DNG (metadata only).
 - **Videos** (MP4, MOV, M4V, 3GP, MKV, WebM, AVI, MTS): shown by date (from the MP4/QuickTime
   container, otherwise the file time) with a ▶ badge and duration on the thumbnail; they have no

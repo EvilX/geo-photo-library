@@ -4,6 +4,7 @@
 
 [![Последний релиз](https://img.shields.io/github/v/release/EvilX/geo-photo-library)](https://github.com/EvilX/geo-photo-library/releases/latest)
 [![Поддержать](https://img.shields.io/github/sponsors/EvilX?label=Sponsor&logo=GitHub)](https://github.com/sponsors/EvilX)
+[![Статистика использования](https://img.shields.io/badge/usage-statistics-2f6bff)](https://geo-photo-library.leonidnasedkin.workers.dev/?lang=ru)
 
 Каталогизатор фотографий для Linux, Windows и macOS с поиском снимков на карте по GPS-координатам
 из EXIF. Ядро на Rust (сканер, база SQLite, миниатюры) общее; интерфейс на Linux и Windows — GTK4 с
@@ -74,6 +75,12 @@
   (`api.github.com`); если он новее, над вкладками появляется полоса с номером версии и ссылкой
   на [сайт](https://evilx.github.io/geo-photo-library/). Отключается в настройках
   («Проверять обновления при запуске»).
+- **Анонимная статистика:** раз в неделю вместе с проверкой обновлений отправляются версия
+  программы, операционная система, архитектура процессора, тип пакета (RPM, DEB, Flatpak, DMG,
+  Windows) и давность первого запуска (неделя, месяц, полгода или больше). Идентификатора
+  установки и сведений о фото нет; сервер хранит только счётчики по неделям, без адресов.
+  Счётчики открыты — [страница статистики](https://geo-photo-library.leonidnasedkin.workers.dev/?lang=ru), код сервера — в `packaging/stats/`. Отключается в настройках
+  («Отправлять анонимную статистику использования»).
 - Форматы: JPEG, HEIC/HEIF (iPhone, Samsung), PNG, WebP, TIFF, DNG (только метаданные).
 - **Видео** (MP4, MOV, M4V, 3GP, MKV, WebM, AVI, MTS): видны по датам (из контейнера MP4/QuickTime,
   иначе — время файла), на миниатюре — значок ▶ и длительность; координат у видео нет, на карте их

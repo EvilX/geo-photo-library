@@ -66,11 +66,19 @@ bool gpl_config_set_app(bool editor, const char *id, char **err);
 // Проверять обновления при запуске.
 bool gpl_config_check_updates(void);
 bool gpl_config_set_check_updates(bool check, char **err);
+// Раз в неделю отправлять анонимную статистику вместе с проверкой обновлений.
+bool gpl_config_usage_stats(void);
+bool gpl_config_set_usage_stats(bool send, char **err);
 
 // ---------- Обновления ----------
 
 // Адрес API последнего выпуска на GitHub (site == false) или сайта программы.
 char *gpl_update_url(bool site);
+// Адрес запроса о последнем выпуске: свой адрес (раз в неделю — с параметрами статистики,
+// если она разрешена в настройках) или сразу GitHub.
+char *gpl_update_check_url(void);
+// Запрос по адресу из gpl_update_check_url получил ответ.
+void gpl_update_sent(const char *url);
 // Версия из ответа GitHub (json, len байт), если она новее текущей; иначе NULL.
 char *gpl_update_newer(const uint8_t *json, size_t len);
 // Отладка (GEO_PHOTO_LIBRARY_UPDATE): true — версия подменена и запрос не нужен,

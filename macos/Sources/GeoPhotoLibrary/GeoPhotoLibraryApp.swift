@@ -354,6 +354,10 @@ struct SettingsView: View {
             }
             Section {
                 Toggle(Core.text("check_updates"), isOn: $model.checkUpdates)
+                Toggle(Core.text("usage_stats"), isOn: $model.usageStats)
+                    .disabled(!model.checkUpdates)
+            } footer: {
+                hint(Core.text("usage_stats_hint"))
             }
         }
         .formStyle(.grouped)

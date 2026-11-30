@@ -151,6 +151,17 @@ pub fn show(parent: &gtk::ApplicationWindow, config: &Config, on_save: impl Fn(C
     check_updates.set_active(config.check_updates);
     check_updates.set_margin_top(8);
     content.append(&check_updates);
+    // Статистика идёт вместе с проверкой обновлений — без неё галочка недоступна.
+    let usage_stats = gtk::CheckButton::with_label(i18n::usage_stats());
+    usage_stats.set_active(config.usage_stats);
+    usage_stats.set_tooltip_text(Some(i18n::usage_stats_hint()));
+    check_updates.bind_property("active", &usage_stats, "sensitive").sync_create().build();
+    content.append(&usage_stats);
+    let stats_hint = gtk::Label::new(Some(i18n::usage_stats_hint()));
+    stats_hint.set_xalign(0.0);
+    stats_hint.set_wrap(true);
+    stats_hint.add_css_class("dim-label");
+    content.append(&stats_hint);
     content.append(&buttons);
     dialog.set_child(Some(&content));
 
@@ -195,6 +206,7 @@ pub fn show(parent: &gtk::ApplicationWindow, config: &Config, on_save: impl Fn(C
             viewer: viewer.selected(),
             editor: editor.selected(),
             check_updates: check_updates.is_active(),
+            usage_stats: usage_stats.is_active(),
             ..config.clone()
         });
         if let Some(d) = d.upgrade() {

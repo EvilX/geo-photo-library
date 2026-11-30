@@ -106,6 +106,7 @@ modules:
       env:
         CARGO_HOME: /run/build/geo-photo-library/cargo
         CARGO_NET_OFFLINE: 'true'
+        GEO_PHOTO_LIBRARY_PACKAGE: flatpak
     build-commands:
       - cargo build --release --offline --locked
       - install -Dm0755 target/release/geo-photo-library /app/bin/geo-photo-library

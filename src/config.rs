@@ -64,6 +64,9 @@ pub struct Config {
     /// Проверять при запуске, нет ли новой версии на GitHub.
     #[serde(default = "default_true")]
     pub check_updates: bool,
+    /// Раз в неделю добавлять к проверке обновлений версию и платформу (анонимная статистика).
+    #[serde(default = "default_true")]
+    pub usage_stats: bool,
     /// Положение карты при закрытии окна; `None` — показать все фото.
     /// Таблица TOML — должна идти после простых полей.
     pub map_view: Option<MapView>,
@@ -96,6 +99,7 @@ impl Default for Config {
             viewer: None,
             editor: None,
             check_updates: true,
+            usage_stats: true,
             map_view: None,
         }
     }
@@ -219,6 +223,8 @@ mod tests {
         // Старый конфиг без поля — проверка включена.
         assert!(toml::from_str::<Config>("thumb_scale = 100").unwrap().check_updates);
         assert!(Config::default().check_updates);
+        assert!(toml::from_str::<Config>("thumb_scale = 100").unwrap().usage_stats);
+        assert!(!toml::from_str::<Config>("usage_stats = false").unwrap().usage_stats);
         let c = Config { check_updates: false, map_view: Some(MapView { lat: 1.0, lon: 2.0, zoom: 3.0 }), ..Config::default() };
         let back: Config = toml::from_str(&toml::to_string_pretty(&c).unwrap()).unwrap();
         assert!(!back.check_updates);

@@ -371,6 +371,16 @@ enum Core {
     static let releasesURL = URL(string: take(gpl_update_url(false)) ?? "")
     static let siteURL = URL(string: take(gpl_update_url(true)) ?? "")
 
+    /// Адрес запроса о последнем выпуске: свой (раз в неделю — со статистикой) или GitHub.
+    static var checkURL: URL? {
+        URL(string: take(gpl_update_check_url()) ?? "")
+    }
+
+    /// Запрос по адресу из `checkURL` получил ответ.
+    static func updateSent(_ url: URL) {
+        gpl_update_sent(url.absoluteString)
+    }
+
     /// Версия из ответа GitHub, если она новее текущей.
     static func newerVersion(_ json: Data) -> String? {
         json.withUnsafeBytes { buf in
@@ -436,6 +446,14 @@ enum Core {
 
     static func setCheckUpdates(_ check: Bool) {
         report { gpl_config_set_check_updates(check, $0) }
+    }
+
+    static var usageStats: Bool {
+        gpl_config_usage_stats()
+    }
+
+    static func setUsageStats(_ send: Bool) {
+        report { gpl_config_set_usage_stats(send, $0) }
     }
 
     /// Выполнить сохранение настроек; ошибку — в stderr.

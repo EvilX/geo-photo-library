@@ -3,7 +3,7 @@
 %global app_id io.github.EvilX.GeoPhotoLibrary
 
 Name:           geo-photo-library
-Version:        1.4.1
+Version:        1.4.2
 Release:        1%{?dist}
 Summary:        Photo catalog with map search by EXIF GPS coordinates
 License:        Apache-2.0
@@ -42,6 +42,8 @@ directory = "vendor"
 CFG
 
 %build
+# Package type for the anonymous usage statistics (src/update.rs).
+export GEO_PHOTO_LIBRARY_PACKAGE=rpm
 cargo build --release --offline --locked
 
 %install
@@ -53,6 +55,7 @@ install -Dm0644 data/icons/%{app_id}.svg %{buildroot}%{_datadir}/icons/hicolor/s
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{app_id}.desktop
 appstreamcli validate --no-net %{buildroot}%{_metainfodir}/%{app_id}.metainfo.xml
+export GEO_PHOTO_LIBRARY_PACKAGE=rpm
 cargo test --release --offline --locked
 
 %files
@@ -64,6 +67,11 @@ cargo test --release --offline --locked
 %{_datadir}/icons/hicolor/scalable/apps/%{app_id}.svg
 
 %changelog
+* Mon Nov 30 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.4.2-1
+- Anonymous usage statistics: once a week the update check sends the app version, system,
+  architecture and package type, without identifiers; can be turned off in Settings
+- Public usage statistics page
+
 * Fri Nov 27 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.4.1-1
 - The scanner no longer drops records when a folder cannot be read or the library mount point
   is empty; missing thumbnails are recreated

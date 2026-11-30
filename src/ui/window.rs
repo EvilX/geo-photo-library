@@ -303,7 +303,7 @@ pub fn build(app: &gtk::Application) {
         open_settings(&state);
     }
     if state.config.borrow().check_updates {
-        banner.check();
+        banner.check(state.config.borrow().usage_stats);
     }
     debug_action(&state.window);
     debug_screenshot(&state.window, &stack);
@@ -914,6 +914,7 @@ fn open_settings(state: &Rc<App>) {
             c.viewer = new.viewer;
             c.editor = new.editor;
             c.check_updates = new.check_updates;
+            c.usage_stats = new.usage_stats;
         }
         apply_preferred_apps(&s);
         // Сохраняет настройки и при смене папки пересканирует.

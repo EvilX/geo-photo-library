@@ -24,6 +24,8 @@ rm -rf "$ROOT" "$OUT"/*.deb
 mkdir -p "$ROOT/DEBIAN"
 
 # .cargo/config.toml задаёт PKG_CONFIG=/usr/bin/pkg-config — в Ubuntu это и есть системный.
+# Тип пакета для анонимной статистики (src/update.rs).
+export GEO_PHOTO_LIBRARY_PACKAGE=deb
 cargo build --release --locked
 cargo test --release --locked
 

@@ -279,6 +279,10 @@ final class AppModel {
     var checkUpdates: Bool {
         didSet { Core.setCheckUpdates(checkUpdates) }
     }
+    /// Раз в неделю отправлять анонимную статистику вместе с проверкой обновлений.
+    var usageStats: Bool {
+        didSet { Core.setUsageStats(usageStats) }
+    }
     var newVersion: String?
 
     /// Фото в видимой области карты по дате съёмки и подпись над списком.
@@ -332,6 +336,7 @@ final class AppModel {
         viewerID = Core.app(editor: false)
         editorID = Core.app(editor: true)
         checkUpdates = Core.checkUpdates
+        usageStats = Core.usageStats
     }
 
     /// Выделение на открытой вкладке.
@@ -379,28 +384,41 @@ final class AppModel {
         }
     }
 
-    /// Спросить GitHub о последнем выпуске. Ошибки — только в stderr: уведомление
-    /// появляется, лишь если найдена версия новее текущей.
+    /// Спросить о последнем выпуске: свой адрес (он же считает установки), не ответил —
+    /// GitHub. Ошибки — только в stderr: уведомление появляется, лишь если найдена версия
+    /// новее текущей.
     private func checkForUpdates() {
         if let debug = Core.debugUpdate {
             newVersion = debug
             return
         }
-        guard let url = Core.releasesURL else { return }
-        var request = URLRequest(url: url, timeoutInterval: 15)
-        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        guard let url = Core.checkURL else { return }
         Task {
             do {
-                let (data, response) = try await URLSession.shared.data(for: request)
-                if let http = response as? HTTPURLResponse, http.statusCode != 200 {
-                    throw URLError(.badServerResponse)
+                let data: Data
+                do {
+                    data = try await Self.fetchRelease(url)
+                    Core.updateSent(url)
+                } catch {
+                    guard let github = Core.releasesURL, github != url else { throw error }
+                    FileHandle.standardError.write(Data("Проверка обновлений: \(error), запрос к GitHub\n".utf8))
+                    data = try await Self.fetchRelease(github)
                 }
-                let version = Core.newerVersion(data)
-                newVersion = version
+                newVersion = Core.newerVersion(data)
             } catch {
                 FileHandle.standardError.write(Data("Проверка обновлений: \(error)\n".utf8))
             }
         }
+    }
+
+    private static func fetchRelease(_ url: URL) async throws -> Data {
+        var request = URLRequest(url: url, timeoutInterval: 15)
+        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        let (data, response) = try await URLSession.shared.data(for: request)
+        if let http = response as? HTTPURLResponse, http.statusCode != 200 {
+            throw URLError(.badServerResponse)
+        }
+        return data
     }
 
     func setLibrary(_ path: String) {

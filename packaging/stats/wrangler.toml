@@ -1,0 +1,18 @@
+# Cloudflare Worker: update check endpoint with anonymous weekly usage counters.
+# Deploy: see AGENTS.md ("Статистика использования").
+name = "geo-photo-library"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "geo-photo-library-stats"
+# Printed by `npx wrangler d1 create geo-photo-library-stats`.
+database_id = "6b357a73-3525-4f21-8e5a-0b0ec036b034"
+
+# stats.html is imported by worker.js as a string.
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true

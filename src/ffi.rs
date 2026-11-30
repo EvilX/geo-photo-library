@@ -149,6 +149,8 @@ pub unsafe extern "C" fn gpl_text(key: *const c_char) -> *mut c_char {
         "location_denied" => i18n::location_denied(),
         "location_purpose" => i18n::location_purpose(),
         "check_updates" => i18n::check_updates(),
+        "usage_stats" => i18n::usage_stats(),
+        "usage_stats_hint" => i18n::usage_stats_hint(),
         "edit_exif" => i18n::edit_exif(),
         "edit_exif_title" => i18n::edit_exif_title(),
         "exif_tab" => i18n::exif_tab(),
@@ -381,6 +383,19 @@ pub unsafe extern "C" fn gpl_config_set_check_updates(check: bool, err: *mut *mu
     save(&config, err)
 }
 
+/// Раз в неделю отправлять анонимную статистику вместе с проверкой обновлений.
+#[no_mangle]
+pub extern "C" fn gpl_config_usage_stats() -> bool {
+    Config::load().usage_stats
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn gpl_config_set_usage_stats(send: bool, err: *mut *mut c_char) -> bool {
+    let mut config = Config::load();
+    config.usage_stats = send;
+    save(&config, err)
+}
+
 unsafe fn save(config: &Config, err: *mut *mut c_char) -> bool {
     match config.save() {
         Ok(()) => true,
@@ -397,6 +412,23 @@ unsafe fn save(config: &Config, err: *mut *mut c_char) -> bool {
 #[no_mangle]
 pub extern "C" fn gpl_update_url(site: bool) -> *mut c_char {
     out_string(if site { update::SITE_URL } else { update::RELEASES_API })
+}
+
+/// Адрес запроса о последнем выпуске (`update::check_url`): свой адрес, раз в неделю —
+/// с параметрами статистики, если она разрешена в настройках.
+#[no_mangle]
+pub extern "C" fn gpl_update_check_url() -> *mut c_char {
+    match guarded("gpl_update_check_url", |_| None, || Some(update::check_url(Config::load().usage_stats))) {
+        Some(url) => out_string(url),
+        None => out_string(update::RELEASES_API),
+    }
+}
+
+/// Запрос по адресу из `gpl_update_check_url` получил ответ (`update::sent`).
+#[no_mangle]
+pub unsafe extern "C" fn gpl_update_sent(url: *const c_char) {
+    let Some(url) = str_arg(url) else { return };
+    guarded("gpl_update_sent", |_| (), || update::sent(url));
 }
 
 /// Версия из ответа GitHub (`json`, `len` байт), если она новее текущей; иначе `NULL`.
