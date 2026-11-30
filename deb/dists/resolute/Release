@@ -1,0 +1,31 @@
+Architectures: amd64 arm64
+Codename: resolute
+Components: main
+Date: Mon, 30 Nov 2026 09:17:03 +0000
+Label: geo-photo-library
+Origin: geo-photo-library
+Suite: resolute
+MD5Sum:
+ 9286685c27a22540589bf64149e9cdb0              168 Release
+ 219e9048bf039707923a10fad41dcec4             3591 main/binary-amd64/Packages
+ 8f0c4a5aba119b8ea8d457599e69dbe2             1184 main/binary-amd64/Packages.gz
+ fe8f4c70396795e88022b08309ca54aa             3867 main/binary-arm64/Packages
+ 8a62e8ba8d1df0e72357f19106813bcc             1217 main/binary-arm64/Packages.gz
+SHA1:
+ 47df8d821bf9177b2829c0e1689d2ca809ae0cd7              168 Release
+ 4b26bc2ddb246ae83d1f8d3327dc758944c60d96             3591 main/binary-amd64/Packages
+ ef24da65d6680081b7c1f227412f2dfc981d5f2f             1184 main/binary-amd64/Packages.gz
+ dfd6afe3da23aa8bec74ebe20b6dc135db72f955             3867 main/binary-arm64/Packages
+ b38d06f47f9e933c6c9a4ffb0d5bc6ecded5aa44             1217 main/binary-arm64/Packages.gz
+SHA256:
+ b6119a8d8c5b7404dc2238536016e7b87ad426d67f91c34e10e5ccaea0c31ec3              168 Release
+ 545e4ef131b85eec702a14548ffc7979bb07dee571bddf524bdaeeeaeb9b9e0a             3591 main/binary-amd64/Packages
+ 5ad736bca003196eff75f2d76bd8fb69075849e3e23e1512e94528bd9d58d7e9             1184 main/binary-amd64/Packages.gz
+ e314beebaa1aae91798c0865ddb2171b4a988c544921b6f38290cf300adbbd46             3867 main/binary-arm64/Packages
+ 72f0b301e088ae18ceb97b031a60dbacdf8bdd727b42aa2f2315e534a9fa16f2             1217 main/binary-arm64/Packages.gz
+SHA512:
+ d2e6bc8ee7bc4dc257dac794fb8734c70b2da5d9c0a3d2214aab60dd8d8bf20726f0de99978464c033925873ec24d64d2016965218a5ba8c4c40afe9d886f615              168 Release
+ e7a690d13e6ac7b7f86d45a5fd21e7c41379613236a511e2d8cf382266a6640da5e910ef77902b2074c44bf8b96dac1ce560b01c9f47fdab9f78bf04e95dcc67             3591 main/binary-amd64/Packages
+ 31a7f5d693bc2700f9c400e304776dd38389011c21466663b74e2cbeb4762d2baa4efad930476b91f78dd90a148f266770703c5eade43b73e6990dece821a00b             1184 main/binary-amd64/Packages.gz
+ 1866a57d29b0f55207e971d2c24ca19d1aa30503ad51417e2217b6f5ec67b5c2769418115fcf4e76ae7992dcf07e5d9c9425eb80aee45e0b0bd6ea520ce950a3             3867 main/binary-arm64/Packages
+ 111339eedfeadd0251b595aae2acdb6b57caf8d2b1ebd5bb4689f1d19ef168eba7853e982ce4922ff0bdcc0569dcec7b1f5eb4200e3482a9717a7395b4152687             1217 main/binary-arm64/Packages.gz
