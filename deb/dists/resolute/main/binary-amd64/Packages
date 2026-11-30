@@ -1,0 +1,63 @@
+Package: geo-photo-library
+Architecture: amd64
+Version: 1.4.0-1~ubuntu26.04
+Priority: optional
+Section: graphics
+Maintainer: Leonid Nasedkin <leonidnasedkin@gmail.com>
+Installed-Size: 7096
+Depends: libc6 (>= 2.39), libcairo2 (>= 1.2.4), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libheif1 (>= 1.13.0), libshumate-1.0-1 (>= 1.0.0~alpha.1+20220818), libsoup-3.0-0 (>= 3.0.3), hicolor-icon-theme
+Recommends: libheif-plugin-libde265, ffmpeg
+Filename: pool/resolute/geo-photo-library_1.4.0-1~ubuntu26.04_amd64.deb
+Size: 2618712
+MD5sum: ebb65c1ebe319d44fcf0c454654fea56
+SHA1: c22eb12e7f7a32d2307ddf028d25293c671f59c1
+SHA256: ff8ebb0b6fee1c9fb6cf71696c86c213676702f0814b46a6982acc10492ca095
+SHA512: 0bc06a1f219d07f988ff35737e8e77efd07c9daaf07b228d223b67186653dc9fe8da356ff88be0c1f3a7de4037a7d8ae55367479a229e77f91dcdad38e7ce945
+Homepage: https://github.com/EvilX/geo-photo-library
+Description: Photo catalog with map search by EXIF GPS coordinates
+ GeoPhotoLibrary indexes a folder of photos (JPEG, HEIC, PNG, WebP, TIFF),
+ shows them in a year/month/day tree and places them on an OpenStreetMap map
+ using GPS coordinates from EXIF metadata.
+
+Package: geo-photo-library
+Architecture: amd64
+Version: 1.4.1-1~ubuntu26.04
+Priority: optional
+Section: graphics
+Maintainer: Leonid Nasedkin <leonidnasedkin@gmail.com>
+Installed-Size: 7192
+Depends: libc6 (>= 2.39), libcairo2 (>= 1.2.4), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libheif1 (>= 1.13.0), libshumate-1.0-1 (>= 1.0.0~alpha.1+20220818), libsoup-3.0-0 (>= 3.0.3), hicolor-icon-theme
+Recommends: libheif-plugin-libde265, ffmpeg
+Filename: pool/resolute/geo-photo-library_1.4.1-1~ubuntu26.04_amd64.deb
+Size: 2656236
+MD5sum: a5aad2c8ee8647ddc06c9ed25991ecf5
+SHA1: 14c73336f73eb0aced3fe1100db3904a1d5cd55f
+SHA256: 56a265599c443f346a54ff912b5a211bc7bf4a49976aaacf5279d3ac035c5d34
+SHA512: 7f51d772e94d99b2e60e0d15e56463887c1a5f37aedbfaeb2335edfbf42a2e04ec92f5d2e34c5739ca1ae56e3d0a634107bfa05ec300ac6bcb305fe59b14e76d
+Homepage: https://github.com/EvilX/geo-photo-library
+Description: Photo catalog with map search by EXIF GPS coordinates
+ GeoPhotoLibrary indexes a folder of photos (JPEG, HEIC, PNG, WebP, TIFF),
+ shows them in a year/month/day tree and places them on an OpenStreetMap map
+ using GPS coordinates from EXIF metadata.
+
+Package: geo-photo-library
+Architecture: amd64
+Version: 1.4.2-1~ubuntu26.04
+Priority: optional
+Section: graphics
+Maintainer: Leonid Nasedkin <leonidnasedkin@gmail.com>
+Installed-Size: 7212
+Depends: libc6 (>= 2.39), libcairo2 (>= 1.2.4), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libheif1 (>= 1.13.0), libshumate-1.0-1 (>= 1.0.0~alpha.1+20220818), libsoup-3.0-0 (>= 3.0.3), hicolor-icon-theme
+Recommends: libheif-plugin-libde265, ffmpeg
+Filename: pool/resolute/geo-photo-library_1.4.2-1~ubuntu26.04_amd64.deb
+Size: 2660614
+MD5sum: 133be51680c7b3532dd34356ac3446e8
+SHA1: 8269866175e605a3b5395e30b056b8e2730c5203
+SHA256: a7815335b0c96d4d2303f9f630960c54027a91cde71d5f14e5f63761279490bc
+SHA512: 61e0727ce2463b67b669419d18cd32293447ddd48b53b5a9ca8d2ae41349d89eca02fd103a34013030f4b29bc5a78605c5a7c61def728264476d5599683f6929
+Homepage: https://github.com/EvilX/geo-photo-library
+Description: Photo catalog with map search by EXIF GPS coordinates
+ GeoPhotoLibrary indexes a folder of photos (JPEG, HEIC, PNG, WebP, TIFF),
+ shows them in a year/month/day tree and places them on an OpenStreetMap map
+ using GPS coordinates from EXIF metadata.
+
