@@ -18,7 +18,7 @@
     </p>
   </description>
   <launchable type="desktop-id">io.github.EvilX.GeoPhotoLibrary.desktop</launchable>
-  <url type="homepage">https://github.com/EvilX/geo-photo-library</url>
+  <url type="homepage">https://github.com/EvilX/GeoPhotoLibrary</url>
   <provides>
     <binary>geo-photo-library</binary>
   </provides>

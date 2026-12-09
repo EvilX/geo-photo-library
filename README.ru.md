@@ -2,7 +2,7 @@
 
 **Русский** | [English](README.md)
 
-[![Последний релиз](https://img.shields.io/github/v/release/EvilX/geo-photo-library)](https://github.com/EvilX/geo-photo-library/releases/latest)
+[![Последний релиз](https://img.shields.io/github/v/release/EvilX/GeoPhotoLibrary)](https://github.com/EvilX/GeoPhotoLibrary/releases/latest)
 [![Поддержать](https://img.shields.io/github/sponsors/EvilX?label=Sponsor&logo=GitHub)](https://github.com/sponsors/EvilX)
 [![Статистика использования](https://img.shields.io/badge/usage-statistics-2f6bff)](https://geo-photo-library.leonidnasedkin.workers.dev/?lang=ru)
 
@@ -73,7 +73,7 @@
 - При запуске библиотека инкрементально пересканируется (новые, изменённые, удалённые файлы).
 - **Проверка обновлений:** при запуске программа спрашивает GitHub о последнем выпуске
   (`api.github.com`); если он новее, над вкладками появляется полоса с номером версии и ссылкой
-  на [сайт](https://evilx.github.io/geo-photo-library/). Отключается в настройках
+  на [сайт](https://evilx.github.io/GeoPhotoLibrary/). Отключается в настройках
   («Проверять обновления при запуске»).
 - **Анонимная статистика:** раз в неделю вместе с проверкой обновлений отправляются версия
   программы, операционная система, архитектура процессора, тип пакета (RPM, DEB, Flatpak, DMG,
@@ -98,7 +98,7 @@
 Fedora 45 (x86_64 и aarch64):
 
 ```sh
-sudo dnf config-manager addrepo --from-repofile=https://evilx.github.io/geo-photo-library/geo-photo-library.repo
+sudo dnf config-manager addrepo --from-repofile=https://evilx.github.io/GeoPhotoLibrary/geo-photo-library.repo
 sudo dnf install geo-photo-library
 ```
 
@@ -106,13 +106,16 @@ Ubuntu 24.04 и 26.04 (amd64 и arm64):
 
 ```sh
 sudo install -d /etc/apt/keyrings
-curl -fsSL https://evilx.github.io/geo-photo-library/key.gpg | sudo tee /etc/apt/keyrings/geo-photo-library.gpg > /dev/null
-echo "deb [signed-by=/etc/apt/keyrings/geo-photo-library.gpg] https://evilx.github.io/geo-photo-library/deb $(. /etc/os-release && echo $VERSION_CODENAME) main" \
+curl -fsSL https://evilx.github.io/GeoPhotoLibrary/key.gpg | sudo tee /etc/apt/keyrings/geo-photo-library.gpg > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/geo-photo-library.gpg] https://evilx.github.io/GeoPhotoLibrary/deb $(. /etc/os-release && echo $VERSION_CODENAME) main" \
   | sudo tee /etc/apt/sources.list.d/geo-photo-library.list
 sudo apt update && sudo apt install geo-photo-library
 ```
 
-Те же пакеты можно скачать и поставить вручную — они в [последнем релизе](https://github.com/EvilX/geo-photo-library/releases/latest):
+Раньше репозиторий был по адресу `evilx.github.io/geo-photo-library`. Если вы подключили его до
+декабря 2026 года, удалите старый файл `.repo`/`.list` и подключите репозиторий заново командами выше.
+
+Те же пакеты можно скачать и поставить вручную — они в [последнем релизе](https://github.com/EvilX/GeoPhotoLibrary/releases/latest):
 RPM для Fedora 45 (x86_64 и aarch64), DEB для Ubuntu 24.04 и 26.04 (amd64 и arm64), образ
 диска для macOS и установщики для Windows.
 

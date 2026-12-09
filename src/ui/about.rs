@@ -10,7 +10,7 @@ pub fn show(parent: &gtk::ApplicationWindow) {
         .logo_icon_name(APP_ID)
         .version(env!("CARGO_PKG_VERSION"))
         .comments(i18n::app_summary())
-        .website("https://github.com/EvilX/geo-photo-library")
+        .website("https://github.com/EvilX/GeoPhotoLibrary")
         .authors(["Leonid Nasedkin", "Claude"])
         .copyright("© 2026 Leonid Nasedkin")
         .build();

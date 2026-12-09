@@ -7,7 +7,7 @@ Version:        1.4.2
 Release:        1%{?dist}
 Summary:        Photo catalog with map search by EXIF GPS coordinates
 License:        Apache-2.0
-URL:            https://github.com/EvilX/geo-photo-library
+URL:            https://github.com/EvilX/GeoPhotoLibrary
 Source0:        %{name}-%{version}.tar.gz
 # Cargo dependencies (cargo vendor), to build without network access.
 Source1:        %{name}-%{version}-vendor.tar.xz

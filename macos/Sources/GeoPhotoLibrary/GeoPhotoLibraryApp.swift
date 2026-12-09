@@ -158,7 +158,7 @@ func showAbout() {
     let plain: [NSAttributedString.Key: Any] = [
         .foregroundColor: NSColor.labelColor, .font: NSFont.systemFont(ofSize: 11), .paragraphStyle: style,
     ]
-    let site = "https://github.com/EvilX/geo-photo-library"
+    let site = "https://github.com/EvilX/GeoPhotoLibrary"
     let credits = NSMutableAttributedString(string: Core.text("app_summary") + "\n", attributes: plain)
     var link = plain
     link[.link] = URL(string: site)

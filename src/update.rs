@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Последний выпуск (без черновиков и pre-release).
-pub const RELEASES_API: &str = "https://api.github.com/repos/EvilX/geo-photo-library/releases/latest";
+pub const RELEASES_API: &str = "https://api.github.com/repos/EvilX/GeoPhotoLibrary/releases/latest";
 /// Свой адрес проверки обновлений со счётчиком установок (без `/` в конце);
 /// пусто — спрашивать сразу GitHub, статистики нет.
 pub const ENDPOINT: &str = "https://geo-photo-library.leonidnasedkin.workers.dev";
@@ -26,7 +26,7 @@ pub const PACKAGE: &str = match option_env!("GEO_PHOTO_LIBRARY_PACKAGE") {
     None => "source",
 };
 /// Сайт программы: ссылка из уведомления о новой версии.
-pub const SITE_URL: &str = "https://evilx.github.io/geo-photo-library/";
+pub const SITE_URL: &str = "https://evilx.github.io/GeoPhotoLibrary/";
 /// Текущая версия.
 pub const CURRENT: &str = env!("CARGO_PKG_VERSION");
 /// Отладка: версия «последнего выпуска» без запроса к GitHub.

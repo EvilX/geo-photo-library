@@ -11,7 +11,7 @@ const ENDPOINT: &str = "https://nominatim.openstreetmap.org/search";
 const USER_AGENT: &str = concat!(
     "GeoPhotoLibrary/",
     env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/EvilX/geo-photo-library)"
+    " (+https://github.com/EvilX/GeoPhotoLibrary)"
 );
 const LIMIT: usize = 8;
 

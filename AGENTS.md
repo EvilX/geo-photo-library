@@ -471,7 +471,9 @@ GitHub: если релиз уже создан в интерфейсе — до
 ## Репозитории dnf и apt (GitHub Pages)
 
 На теге `v*` после `release` задача `repo` кладёт RPM и DEB в ветку `gh-pages`
-(сайт `https://evilx.github.io/geo-photo-library/`) скриптом `packaging/build-repo.sh <пакеты> <сайт>`:
+(сайт `https://evilx.github.io/GeoPhotoLibrary/`; до переименования репозитория в декабре 2026 —
+`/geo-photo-library/`, оттуда браузеры переадресует страница в пользовательском сайте `EvilX/evilx.github.io`,
+а dnf/apt старый адрес больше не обслуживает) скриптом `packaging/build-repo.sh <пакеты> <сайт>`:
 `rpm/fedora/<выпуск>/<архитектура>/` с метаданными `createrepo_c`, `deb/pool/<кодовое имя>/` и
 `deb/dists/<кодовое имя>/` (`apt-ftparchive`), файл `geo-photo-library.repo`, ключи `key.asc`/`key.gpg`
 и `index.html` — лендинг проекта из `packaging/site/index.html` (тёмная/светлая тема по системной,

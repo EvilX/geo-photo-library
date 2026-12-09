@@ -9,7 +9,7 @@
 
 import page from './stats.html';
 
-const REPO = 'EvilX/geo-photo-library';
+const REPO = 'EvilX/GeoPhotoLibrary';
 // Сколько секунд ответ GitHub считается свежим и через сколько повторять после сбоя.
 const TTL = 15 * 60;
 const RETRY = 60;

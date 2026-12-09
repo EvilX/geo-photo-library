@@ -58,7 +58,7 @@ Depends: $DEPENDS, hicolor-icon-theme
 Recommends: libheif-plugin-libde265, ffmpeg
 Section: graphics
 Priority: optional
-Homepage: https://github.com/EvilX/geo-photo-library
+Homepage: https://github.com/EvilX/GeoPhotoLibrary
 Description: Photo catalog with map search by EXIF GPS coordinates
  GeoPhotoLibrary indexes a folder of photos (JPEG, HEIC, PNG, WebP, TIFF),
  shows them in a year/month/day tree and places them on an OpenStreetMap map

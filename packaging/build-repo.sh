@@ -17,7 +17,7 @@ set -euo pipefail
 IN=$(realpath "$1")
 SITE=$(realpath "$2")
 KEEP=${KEEP:-3}
-URL=${REPO_URL:-https://evilx.github.io/geo-photo-library}
+URL=${REPO_URL:-https://evilx.github.io/GeoPhotoLibrary}
 NAME=geo-photo-library
 : "${GPG_KEY_ID:?Нужен GPG_KEY_ID — ключ для подписи репозиториев}"
 

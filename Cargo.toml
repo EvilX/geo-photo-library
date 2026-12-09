@@ -4,7 +4,7 @@ version = "1.4.2"
 edition = "2021"
 description = "Photo catalog with map search by EXIF GPS coordinates"
 license = "Apache-2.0"
-repository = "https://github.com/EvilX/geo-photo-library"
+repository = "https://github.com/EvilX/GeoPhotoLibrary"
 
 [features]
 default = ["gtk-ui", "heic"]
